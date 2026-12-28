@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kibel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A calm pixel art game about driving an EN57 train along a fictional Polish line. Plays in the browser.">
+<meta property="og:title" content="Kibel">
+<meta property="og:description" content="A calm ride in an EN57. Plays in the browser.">
+<link rel="icon" href="icon.png">
+<script>
+{ let s; try { s = localStorage.getItem('lang') } catch {}
+  document.documentElement.lang = s || (navigator.language.startsWith('pl') ? 'pl' : 'en') }
+</script>
+<style>
+:root{--navy:#1d2347;--blue:#2d4a9b;--cream:#fdf3dc;--ink:#1b1e33;--sun:#f6d98b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+html[lang=en] [lang=pl],html[lang=pl] [lang=en]{display:none}
+img{display:block;width:100%;height:auto}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+header{background:var(--navy);color:var(--cream)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:8px max(5vw,16px)}
+nav a{color:inherit;padding:10px 0}
+button{font:inherit;color:inherit;background:none;border:2px solid;min-height:44px;padding:0 14px;cursor:pointer}
+.hero{image-rendering:pixelated;height:clamp(220px,46vw,560px);object-fit:cover;object-position:55% 100%}
+.top{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+h1{margin:0}
+h1 svg{display:block;width:min(340px,75vw);height:auto;fill:currentColor}
+.top p{margin:14px 0 0;max-width:56ch}
+.play{display:inline-block;background:var(--sun);color:var(--ink);font-weight:700;font-size:22px;padding:16px 34px;text-decoration:none}
+.play:hover{background:#fff}
+:focus-visible{outline:4px solid #e2574c;outline-offset:3px}
+.note{font-size:15px}
+h2{font-size:32px;line-height:1.1;margin:0 0 20px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 20px}
+figure{margin:0}
+figcaption{padding-top:8px}
+.how{background:var(--blue);color:var(--cream)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 60px}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid #ffffff40}
+dd{margin:0;text-align:right}
+.cols p{margin-top:0}
+footer{background:var(--navy);color:var(--cream);font-size:15px}
+footer p{margin:0 0 6px}
+footer a{color:var(--sun)}
+</style>
+</head>
+<body>
+<header>
+<nav><a href="../"><span lang="en">All projects</span><span lang="pl">Wszystkie projekty</span></a>
+<button id="lang"><span lang="en">Polski</span><span lang="pl">English</span></button></nav>
+<img class="hero" src="screens/hero.png" width="1280" height="468" alt="">
+<div class="band"><div class="in top">
+<div>
+<h1 aria-label="Kibel"><svg id="logo" viewBox="0 0 29 7" shape-rendering="crispEdges" aria-hidden="true"></svg></h1>
+<p lang="en">A calm ride in an EN57. Drive the train from station to station along a fictional Polish line, with no points, no penalties and no way to lose.</p>
+<p lang="pl">Spokojna jazda EN57. Prowadzisz pociąg od stacji do stacji po fikcyjnej polskiej linii, bez punktów, kar i porażek.</p>
+</div>
+<div>
+<a class="play" href="play/"><span lang="en">Play in the browser</span><span lang="pl">Zagraj w przeglądarce</span></a>
+<p class="note"><span lang="en">Nothing to install. The first load is about 36 MB.</span><span lang="pl">Bez instalacji. Pierwsze wczytanie to około 36 MB.</span></p>
+</div>
+</div></div>
+</header>
+<main>
+<section class="band"><div class="in">
+<h2><span lang="en">Along the line</span><span lang="pl">Po drodze</span></h2>
+<div class="shots">
+<figure><img src="screens/st1_k.png" width="1280" height="720" alt=""><figcaption><span lang="en">Zawierzbie Główne, the first station</span><span lang="pl">Zawierzbie Główne, pierwsza stacja</span></figcaption></figure>
+<figure><img src="screens/industry_k.png" width="1280" height="720" alt=""><figcaption><span lang="en">Factories before Zawierzbie Fabryczna</span><span lang="pl">Fabryki przed Zawierzbiem Fabryczną</span></figcaption></figure>
+<figure><img src="screens/bridge_k.png" width="1280" height="720" loading="lazy" alt=""><figcaption><span lang="en">Dusk on the bridge near Jeziorno Letnisko</span><span lang="pl">Zmierzch na moście przed Jeziornem Letniskiem</span></figcaption></figure>
+<figure><img src="screens/meet_night_k.png" width="1280" height="720" loading="lazy" alt=""><figcaption><span lang="en">Passing another train at night</span><span lang="pl">Nocne mijanie z innym pociągiem</span></figcaption></figure>
+<figure><img src="screens/meet.png" width="1280" height="720" loading="lazy" alt=""><figcaption><span lang="en">Greyscale, the way every run starts</span><span lang="pl">Szarości, od których zaczyna się każda gra</span></figcaption></figure>
+<figure><img src="screens/fields_p.png" width="1280" height="720" loading="lazy" alt=""><figcaption><span lang="en">The faded 1970s palette</span><span lang="pl">Przygaszona paleta z lat 70.</span></figcaption></figure>
+</div>
+</div></section>
+<section class="band how"><div class="in cols">
+<div>
+<h2><span lang="en">Controls</span><span lang="pl">Sterowanie</span></h2>
+<dl>
+<div><dt><span lang="en">Drive (hold)</span><span lang="pl">Jazda (przytrzymaj)</span></dt><dd>D / →</dd></div>
+<div><dt><span lang="en">Brake (hold)</span><span lang="pl">Hamulec (przytrzymaj)</span></dt><dd>A / ←</dd></div>
+<div><dt><span lang="en">Doors</span><span lang="pl">Drzwi</span></dt><dd><span lang="en">Space</span><span lang="pl">Spacja</span></dd></div>
+<div><dt><span lang="en">Horn</span><span lang="pl">Syrena</span></dt><dd>W / ↑</dd></div>
+<div><dt><span lang="en">Colours</span><span lang="pl">Kolory</span></dt><dd>K</dd></div>
+<div><dt><span lang="en">Language</span><span lang="pl">Język</span></dt><dd>L</dd></div>
+<div><dt><span lang="en">Pause</span><span lang="pl">Pauza</span></dt><dd>Esc</dd></div>
+</dl>
+</div>
+<div>
+<h2><span lang="en">The ride</span><span lang="pl">Kurs</span></h2>
+<p><span lang="en">Seven stations, about 10 to 15 minutes. You leave at 16:00 and arrive after dark; the way back starts at dawn.</span><span lang="pl">Siedem stacji, około 10–15 minut. Ruszasz o 16:00, dojeżdżasz po zmroku, a droga powrotna zaczyna się o świcie.</span></p>
+<p><span lang="en">Close the doors, set off, slow down for the platform and let the passengers on and off. Mouse and touch work too. On a phone, turn it sideways.</span><span lang="pl">Zamknij drzwi, rusz, zwolnij przed peronem i wpuść pasażerów. Działa też mysz i dotyk. Telefon trzymaj poziomo.</span></p>
+</div>
+</div></section>
+</main>
+<footer class="band"><div class="in">
+<p><span lang="en">A game by skacz and Julian. Code, graphics and sound made with Claude (Anthropic).</span><span lang="pl">Autorzy gry: skacz i Julian. Kod, grafika i dźwięk powstały z pomocą Claude (Anthropic).</span></p>
+<p><span lang="en">Made with Godot Engine.</span><span lang="pl">Silnik: Godot Engine.</span> <a href="play/licenses.txt"><span lang="en">Full licences</span><span lang="pl">Pełne licencje</span></a></p>
+</div></footer>
+<script>
+{
+  const L = { K: '10001 10010 10100 11000 10100 10010 10001', I: '11111 00100 00100 00100 00100 00100 11111',
+    B: '11110 10001 10001 11110 10001 10001 11110', E: '11111 10000 10000 11110 10000 10000 11111', L: '10000 10000 10000 10000 10000 10000 11111' };
+  let d = '';
+  [...'KIBEL'].forEach((c, i) => L[c].split(' ').forEach((row, y) => [...row].forEach((v, x) => { if (+v) d += `M${i * 6 + x} ${y}h1v1h-1z` })));
+  logo.innerHTML = `<path d="${d}"/>`;
+  document.getElementById('lang').onclick = () => {
+    const h = document.documentElement;
+    h.lang = h.lang === 'pl' ? 'en' : 'pl';
+    try { localStorage.setItem('lang', h.lang) } catch {}
+  };
+}
+</script>
+</body>
+</html>
